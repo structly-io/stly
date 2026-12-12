@@ -53,7 +53,7 @@ their original content.
 Catalog list commands return one page at a time, starting with up to 100 items.
 Use `--page` and `--per-page` to select a page. The JSON output puts the
 items in `data` and the matching total and next-page indicator in `pagination`.
-`--fields` selects fields from each item.
+`--fields` selects top-level fields from each item. Unknown names are rejected before the request, and the error lists the allowed fields.
 
 Requires an Apple Silicon Mac; Intel Macs are not supported. See the [installation guide](https://docs.structly.io/en/stly/install/)
 for setup and updates, or download binaries from [Releases](https://github.com/structly-io/stly/releases).
