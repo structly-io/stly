@@ -45,6 +45,11 @@ stly services --help
 stly services list --help
 ```
 
+`stly auth login` stores your session in macOS Keychain by default. If Keychain is locked,
+unlock it and retry. If you signed in with a version that used a global session file,
+run `stly auth login` again. You can remove the old JSON file from
+`~/Library/Application Support/stly/sessions/` when you no longer need it.
+
 Run `stly` for a short getting-started guide. Use `stly cli search "find an Endpoint"` to
 find a command and `stly schema services list` to inspect its JSON schema. CLI-authored
 help, guidance, and errors are in English; server responses and user data retain
