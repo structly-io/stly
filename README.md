@@ -30,7 +30,21 @@ now**, **Skip**, or **Skip until next version** with the arrow keys and Enter
 (or press 1, 2, or 3). Escape skips the prompt. Homebrew installations run
 `brew upgrade --cask stly`; run `stly` again after Homebrew finishes. Manual
 installations receive a download link. Set `STLY_NO_UPDATE_CHECK=1` to disable
-checks. Commands with arguments, pipes, and CI runs never check for updates.
+automatic checks. Successful API responses can include top-level `notices`
+for newer CLI or Skills versions, even in pipes. CI skips automatic checks.
+
+Install [Structly Skills](https://github.com/structly-io/skills) from your Git project:
+
+```sh
+stly skills install
+stly skills check
+stly skills update --dry-run
+```
+
+Review each destination, then run `stly skills update --commit <previewed-sha>`
+and restart your agent. Full installs track new Skills. Use `--all` on both
+preview and update to expand a selection. Back up local edits before approving
+`--force`, including when switching from an unmanaged installation.
 
 Previously registered the tap with the `structly-io/stly.git` URL?
 [Switch your existing tap](https://github.com/structly-io/homebrew-stly#switch-an-existing-tap) once.
