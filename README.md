@@ -69,9 +69,12 @@ find a command and `stly schema services list` to inspect its JSON schema. CLI-a
 help, guidance, and errors are in English; server responses and user data retain
 their original content.
 
-Use `stly secret-stores list` and `stly secret-entries list` to find where keys
-are managed and what they are used for. Keep secret and configuration values
-out of metadata and search terms. Dry runs hide the entire metadata request body.
+Use `stly secret-items list`, `stly secret-entries list`, and `stly secret-usages list`
+to find where keys are managed, which copies exist, and who reads them.
+Preview a copy move with `stly secret-entries assignment <id> --target-item <id>`
+and apply it with `stly secret-entries assign <id> --target-item <id> --if-match <etag>`.
+Keep secret and configuration values out of metadata and search terms.
+Dry runs hide the entire metadata request body.
 
 Run `stly hosts sync-plan` to preview Host creation and Service links. Review
 the changes and their dependencies before using `stly hosts sync`. See
