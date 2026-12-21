@@ -80,6 +80,12 @@ Run `stly hosts sync-plan` to preview Host creation and Service links. Review
 the changes and their dependencies before using `stly hosts sync`. See
 `stly schema hosts sync` for the approval input and plan token.
 
+Use `stly taxonomies get <id>` to read the current definition and ETag.
+Run `stly taxonomies validate <id> --input changes.json --if-match <etag>`
+with the full proposed name and definition. If any changes, removals, or warnings
+are reported, review them before running `stly taxonomies update` with the same
+ID, input, and ETag plus `--confirm`.
+
 Catalog list commands return one page at a time, starting with up to 100 items.
 Use `--page` and `--per-page` to select a page. The JSON output puts the
 items in `data` and the matching total and next-page indicator in `pagination`.
