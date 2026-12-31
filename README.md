@@ -86,6 +86,16 @@ with the full proposed name and definition. If any changes, removals, or warning
 are reported, review them before running `stly taxonomies update` with the same
 ID, input, and ETag plus `--confirm`.
 
+`stly endpoints list` shows active and deprecated Endpoints by default.
+Use `--lifecycle retired` to see retired Endpoints or `--lifecycle all` for synchronization.
+Read the ETag with `stly endpoints get <id>`, then run
+`stly endpoints retire <id> --if-match <etag>` or `stly endpoints unretire <id> --if-match <etag>`.
+Read the detail again after each change. Retirement preserves specifications and links.
+
+Before adding Workflow calls, use `stly workflows validate` or `stly relations validate`
+to check the top-level `warnings` array for retired or unverified Endpoints.
+Writes also return these warnings and can succeed. Dry runs skip the checks.
+
 Catalog list commands return one page at a time, starting with up to 100 items.
 Use `--page` and `--per-page` to select a page. The JSON output puts the
 items in `data` and the matching total and next-page indicator in `pagination`.
