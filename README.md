@@ -46,6 +46,13 @@ and restart your agent. Full installs track new Skills. Use `--all` on both
 preview and update to expand a selection. Back up local edits before approving
 `--force`, including when switching from an unmanaged installation.
 
+After installation, choose a startup policy with `stly skills startup --policy auto`
+to upgrade Homebrew stly and managed Skills, `notify` (default) for notices or
+`off` to skip startup checks. This only saves the choice. Run `stly skills startup`
+at task start. Use the same project, `--global` or `--path` scope throughout.
+Release checks are cached for a day. Local edits block automatic replacement.
+Restart your agent after Skills updates.
+
 Previously registered the tap with the `structly-io/stly.git` URL?
 [Switch your existing tap](https://github.com/structly-io/homebrew-stly#switch-an-existing-tap) once.
 
