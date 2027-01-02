@@ -94,8 +94,9 @@ ID, input, and ETag plus `--confirm`.
 
 `stly endpoints list` shows active and deprecated Endpoints by default.
 Use `--lifecycle retired` to see retired Endpoints or `--lifecycle all` for synchronization.
-Use `--archive archived` or `--archive all` on the 17 Catalog list commands and `catalog search`.
-When `--archive` is set, `endpoints list` does not send the default `--lifecycle current` unless you pass `--lifecycle`.
+The 17 Catalog list commands and `catalog search` hide archived assets by default.
+Use `--archive archived` or `--archive all` to include them, and use `--archive all` before creating an asset that may already exist.
+With either value, `endpoints list` does not send the default `--lifecycle current` unless you pass `--lifecycle`.
 Synchronization reads every page with `--archive all`, and Endpoints with `--archive all --lifecycle all`.
 Read the ETag with `stly endpoints get <id>`, then run
 `stly endpoints retire <id> --if-match <etag>` or `stly endpoints unretire <id> --if-match <etag>`.
