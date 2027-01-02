@@ -88,9 +88,17 @@ ID, input, and ETag plus `--confirm`.
 
 `stly endpoints list` shows active and deprecated Endpoints by default.
 Use `--lifecycle retired` to see retired Endpoints or `--lifecycle all` for synchronization.
+Use `--archive archived` or `--archive all` on the 17 Catalog list commands and `catalog search`.
+When `--archive` is set, `endpoints list` does not send the default `--lifecycle current` unless you pass `--lifecycle`.
+Synchronization reads every page with `--archive all`, and Endpoints with `--archive all --lifecycle all`.
 Read the ETag with `stly endpoints get <id>`, then run
 `stly endpoints retire <id> --if-match <etag>` or `stly endpoints unretire <id> --if-match <etag>`.
 Read the detail again after each change. Retirement preserves specifications and links.
+
+Preview archive impact with `stly <resource> archive-preview <id>`.
+Archive with `stly <resource> archive <id> --if-match <etag> --confirm`, and add `--acknowledge-active` when the preview `active_warning` is true.
+Restore with `stly <resource> restore <id> --if-match <etag>`. Restore does not change lifecycle.
+If the server returns 404 `ROUTE_NOT_FOUND` for `/archive`, stop. That response is not a delete or a successful archive change.
 
 Before adding Workflow calls, use `stly workflows validate` or `stly relations validate`
 to check the top-level `warnings` array for retired or unverified Endpoints.
